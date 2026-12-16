@@ -22,12 +22,25 @@ const corsHeaders = { 'X-Content-Type-Options': 'nosniff' };
 
 export async function onRequestGet({ request, env }) {
   if (!await isAuthed(request, env.SESSION_SECRET || '')) return json({ error: '관리자 로그인이 필요합니다.' }, 401, corsHeaders);
+  let usage = [];
+  try {
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS ai_usage (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      provider TEXT NOT NULL,
+      model TEXT NOT NULL,
+      input_tokens INTEGER NOT NULL DEFAULT 0,
+      output_tokens INTEGER NOT NULL DEFAULT 0,
+      total_tokens INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`).run();
+    const rows = await env.DB.prepare('SELECT provider, SUM(input_tokens) AS inputTokens, SUM(output_tokens) AS outputTokens, SUM(total_tokens) AS totalTokens, COUNT(*) AS requests FROM ai_usage GROUP BY provider').all();
+    usage = rows.results || [];
+  } catch (e) { console.error('AI usage summary failed', e); }
   return json({
     providers: Object.entries(PROVIDERS).map(([id, p]) => ({
-      id,
-      configured: Boolean(env[p.env]),
-      defaultModel: p.defaultModel
-    }))
+      id, configured: Boolean(env[p.env]), defaultModel: p.defaultModel
+    })),
+    usage
   }, 200, corsHeaders);
 }
 
@@ -40,7 +53,7 @@ export async function onRequestPost({ request, env }) {
   if (body.messages.length > 30) return json({ error: '한 번에 최대 30개 메시지만 보낼 수 있습니다.' }, 400, corsHeaders);
 
   const messages = body.messages.map(m => ({
-    role: m?.role === 'assistant' ? 'assistant' : 'user',
+    role: ['system','assistant','user'].includes(m?.role) ? m.role : 'user',
     content: typeof m?.content === 'string' ? m.content.slice(0, 12000) : ''
   })).filter(m => m.content.trim());
   if (!messages.length || messages.some(m => !m.content)) return json({ error: '메시지 형식이 올바르지 않습니다.' }, 400, corsHeaders);
