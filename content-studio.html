@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>월화 | 무료 영상 스튜디오</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0f0e;--panel:#151b19;--line:#35423d;--muted:#9eada5;--mint:#b6f5cb;--ink:#edf5ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Noto Sans KR",sans-serif}main{max-width:1260px;margin:auto;padding:24px 18px 60px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0 20px;gap:14px}h1{font-size:clamp(29px,5vw,50px);line-height:1.15;letter-spacing:-.055em;margin:30px 0 9px}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted);margin:8px 0}a{color:var(--mint)}.badge{border:1px solid #566d5e;border-radius:99px;color:var(--mint);font-size:12px;padding:6px 12px;white-space:nowrap}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:16px;margin-top:24px}.panel{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:20px;min-width:0}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}input,textarea,select,button{font:inherit}input,textarea,select{width:100%;background:#0b100e;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px}input[type=number]{max-width:98px}textarea{resize:vertical}button{cursor:pointer;background:var(--mint);color:#10231a;border:0;border-radius:10px;padding:11px 16px;font-weight:750}button.secondary{background:#222c27;color:var(--ink);border:1px solid #4b5a50}button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.scene{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.scene label{margin:6px 0}.scene-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.scene-head button{padding:6px 10px;font-size:12px}canvas{background:#0d2016;width:100%;height:auto;display:block;max-height:520px;object-fit:contain;border-radius:12px}.muted{font-size:12px;color:var(--muted)}#status{min-height:23px;color:var(--mint);white-space:pre-wrap}.warning{font-size:12px;border-left:2px solid #e4ba76;padding:8px 12px;color:#e6d9bc;background:#241e13;margin-top:16px}.divider{border-top:1px solid var(--line);margin:18px 0}footer{font-size:12px;color:var(--muted);margin-top:18px}@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:16px 12px 44px}.panel{padding:15px}header{font-size:13px}}
+</style></head><body><main><header><b>月花 / WOLHWA STUDIO</b><span class="badge">OFFLINE · API 0원</span></header>
+<h1>쇼츠 &amp; 롱폼 제작 스튜디오</h1><p>공개 자료나 직접 쓴 문장으로 장면을 구성하고, 자막과 영상 파일을 준비하세요. 입력은 브라우저 밖으로 전송되지 않습니다.</p>
+<div class="grid"><section class="panel"><h2>01 / 영상 구성</h2><form id="form">
+<label for="topic">영상 제목 또는 주제</label><input id="topic" maxlength="90" required placeholder="예: QR코드 만들기, 기본 사용법">
+<label for="facts">핵심 내용 · 한 줄에 한 가지</label><textarea id="facts" rows="5" required maxlength="1800" placeholder="직접 확인한 내용이나 말할 문장을 1~10줄 입력하세요."></textarea>
+<label for="format">영상 형식</label><select id="format"><option value="short">쇼츠 / 릴스 · 세로 1080×1920</option><option value="long">롱폼 · 가로 1920×1080</option></select>
+<label for="brand">채널 또는 브랜드</label><input id="brand" value="WOLHWA" maxlength="40">
+<label for="cta">마무리 문구</label><input id="cta" value="다음 영상에서 더 자세히 만나요." maxlength="100">
+<div class="row"><button type="submit">장면 초안 만들기</button><button class="secondary" id="example" type="button">예시 불러오기</button></div></form>
+<div class="divider"></div><h2>02 / 장면별 편집</h2><p class="muted">글과 시간을 자유롭게 수정할 수 있습니다. 브라우저 영상은 텍스트와 모션으로 제작되므로 별도 영상 촬영은 필요하지 않습니다.</p><div id="scenes">먼저 장면 초안을 만드세요.</div><div class="row"><button id="add" type="button" class="secondary" disabled>+ 장면</button></div></section>
+<section class="panel"><h2>03 / 미리보기 및 저장</h2><canvas id="preview" width="1080" height="1920" aria-label="영상 장면 미리보기"></canvas><p id="status" role="status">준비됨</p><div class="row"><button id="play" class="secondary" disabled>미리보기</button><button id="webm" disabled>영상 저장 (WebM)</button></div><div class="row"><button class="secondary" id="json" disabled>스토리보드 JSON</button><button class="secondary" id="srt" disabled>자막 SRT</button><button class="secondary" id="txt" disabled>대본 TXT</button></div><div class="warning">이 도구는 API 없이 제공된 문장을 배치하는 템플릿입니다. AI 이미지·음성, 실시간 인기 검색, 자동 업로드는 없으며 영상은 무음입니다. MP4 제작은 저장한 JSON을 FFmpeg 렌더러로 변환하세요. 저작권을 확보한 영상·음원만 추가하세요. WebM 저장은 지원 브라우저에서 내보내기 시간만큼 기다려야 합니다.</div></section></div><footer>무료 로컬 제작 모드 · 영상 제작과 게시 승인 분리 · <a href="ai-center.html">AI 센터로 돌아가기</a></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const clip=(v,n)=>String(v||'').trim().slice(0,n);
+function makeScenes(topic,facts,format,cta){
+ const short=format==='short', lines=String(facts).split(/\r?\n/).map(x=>clip(x,160)).filter(Boolean).slice(0,10);
+ if(!clip(topic,90)||!lines.length)throw Error('주제와 핵심 내용을 입력하세요.');
+ return [{label:'INTRO',text:clip(topic,90),seconds:short?3:8},...lines.map((text,i)=>({label:(short?'POINT ':'CHAPTER ')+String(i+1).padStart(2,'0'),text,seconds:short?5:20})),{label:'OUTRO',text:clip(cta,100)||'시청해 주셔서 감사합니다.',seconds:short?3:8}];
+}
+function srtTime(sec){let ms=Math.round(sec*1000),h=Math.floor(ms/3600000);ms%=3600000;let m=Math.floor(ms/60000);ms%=60000;let s=Math.floor(ms/1000);return [h,m,s].map(n=>String(n).padStart(2,'0')).join(':')+','+String(ms%1000).padStart(3,'0');}
+function buildSrt(scenes){let time=0;return scenes.map((s,i)=>{let from=time;time+=s.seconds;return (i+1)+'\n'+srtTime(from)+' --> '+srtTime(time)+'\n'+s.text+'\n';}).join('\n');}
+let scenes=[],current=0,playing=false;
+const canvas=$('preview'),ctx=canvas.getContext('2d');
+function format(){return $('format').value;}
+function setSize(){const short=format()==='short';canvas.width=short?1080:1920;canvas.height=short?1920:1080;}
+function wrap(text,size,maxWidth){
+ ctx.font='700 '+size+'px system-ui, sans-serif';
+ const chunks=[];let line='';
+ for(const char of text){if(char==='\n'){chunks.push(line);line='';continue;}if(line&&ctx.measureText(line+char).width>maxWidth){chunks.push(line.trim());line=char;}else line+=char;}
+ if(line)chunks.push(line.trim());return chunks;
+}
+function draw(index=0,p=0){
+ const W=canvas.width,H=canvas.height,short=format()==='short',safeX=Math.round(W*.10),safeY=Math.round(H*.13),safeW=W-safeX*2;
+ const s=scenes[index]||{label:'PREVIEW',text:'주제를 입력하세요.'};
+ ctx.fillStyle='#10221a';ctx.fillRect(0,0,W,H);ctx.fillStyle='#1d372a';ctx.beginPath();ctx.arc(W*.85,H*.18,Math.min(W,H)*(.32+.06*p),0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#567662';ctx.lineWidth=2;ctx.strokeRect(safeX-22,safeY-22,safeW+44,H-safeY*2+44);
+ ctx.textBaseline='middle';ctx.fillStyle='#a6f3bf';ctx.font='600 '+Math.round(W*.028)+'px system-ui,sans-serif';ctx.fillText(clip($('brand').value,40).toUpperCase()+' / '+s.label,safeX,safeY+35);
+ let size=Math.round(Math.min(W,H)*.082),lines=wrap(s.text,size,safeW);
+ while(lines.length*size*1.33>H*.53&&size>28){size-=3;lines=wrap(s.text,size,safeW);}
+ ctx.font='700 '+size+'px system-ui,sans-serif';ctx.fillStyle='#f1f5ed';let y=H*.49-(lines.length-1)*size*.66;
+ for(const line of lines){ctx.fillText(line,safeX,y);y+=size*1.33;}
+ ctx.fillStyle='#a6f3bf';ctx.fillRect(safeX,H-safeY-22,safeW*Math.max(0,Math.min(1,(index+p)/Math.max(1,scenes.length))),5);
+ ctx.font='500 '+Math.round(W*.022)+'px system-ui,sans-serif';ctx.fillText(String(index+1).padStart(2,'0')+' / '+String(scenes.length||1).padStart(2,'0'),safeX,H-safeY+18);
+}
+function buttons(){for(const id of ['add','play','json','srt','txt','webm'])$(id).disabled=playing||!scenes.length; $('webm').disabled=playing||!scenes.length||!window.MediaRecorder||!canvas.captureStream;}
+function total(){return scenes.reduce((n,s)=>n+s.seconds,0);}
+function status(t){$('status').textContent=t;}
+function render(){
+ $('scenes').replaceChildren();
+ scenes.forEach((s,i)=>{
+ const box=document.createElement('div');box.className='scene';
+ const head=document.createElement('div');head.className='scene-head';
+ const b=document.createElement('b');b.textContent=s.label; const view=document.createElement('button');view.type='button';view.className='secondary';view.textContent='보기';view.onclick=()=>{if(!playing){current=i;draw(i);}};
+ const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='삭제';del.onclick=()=>{if(playing||scenes.length<=1)return;scenes.splice(i,1);current=Math.min(current,scenes.length-1);render();};
+ const ta=document.createElement('textarea');ta.rows=2;ta.maxLength=160;ta.value=s.text;ta.setAttribute('aria-label','장면 '+(i+1)+' 문구');ta.oninput=()=>{s.text=ta.value;current=i;draw(i);};
+ const secs=document.createElement('input');secs.type='number';secs.min=1;secs.max=120;secs.value=s.seconds;secs.setAttribute('aria-label','장면 '+(i+1)+' 초');secs.onchange=()=>{s.seconds=Math.max(1,Math.min(120,Number(secs.value)||1));secs.value=s.seconds;status('전체 '+total()+'초');};
+ head.append(b,view,del);box.append(head,ta,secs,document.createTextNode(' 초'));$('scenes').append(box);
+ });setSize();draw(current);buttons();status('총 '+scenes.length+'개 장면 · '+total()+'초');
+}
+function download(name,content,type){const b=content instanceof Blob?content:new Blob([content],{type});const a=document.createElement('a');const url=URL.createObjectURL(b);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+function snapshot(){return {title:clip($('topic').value,90),brand:clip($('brand').value,40),format:format(),scenes:scenes.map(s=>({label:s.label,text:s.text.trim(),seconds:s.seconds}))};}
+function verify(){if(!scenes.length||scenes.some(s=>!s.text.trim()))throw Error('모든 장면의 문구를 입력하세요.');if(total()>600)throw Error('브라우저 내보내기는 최대 10분입니다. 장면의 시간을 줄이세요.');}
+$('form').onsubmit=e=>{e.preventDefault();if(playing)return;try{scenes=makeScenes($('topic').value,$('facts').value,format(),$('cta').value);current=0;render();}catch(err){status(err.message);}};
+$('example').onclick=()=>{$('topic').value='QR코드 만들기';$('facts').value='QR코드는 링크 같은 정보를 담을 수 있어요.\n보여줄 주소를 먼저 준비하세요.\n스마트폰 카메라로 만든 코드를 읽어 테스트하세요.';$('brand').value='WOLHWA';$('form').requestSubmit();};
+$('format').onchange=()=>{if(!playing){setSize();draw(current);}};
+$('add').onclick=()=>{if(!playing&&scenes.length<20){scenes.push({label:'SCENE '+String(scenes.length+1).padStart(2,'0'),text:'새 장면',seconds:format()==='short'?5:20});current=scenes.length-1;render();}};
+$('json').onclick=()=>{try{verify();download('wolhwa-storyboard.json',JSON.stringify(snapshot(),null,2),'application/json');}catch(e){status(e.message);}};
+$('srt').onclick=()=>{try{verify();download('wolhwa-subtitles.srt',buildSrt(scenes),'text/plain;charset=utf-8');}catch(e){status(e.message);}};
+$('txt').onclick=()=>{try{verify();let t=snapshot();download('wolhwa-script.txt',t.title+'\n'+t.brand+'\n\n'+t.scenes.map(s=>s.label+' ('+s.seconds+'초)\n'+s.text).join('\n\n'),'text/plain;charset=utf-8');}catch(e){status(e.message);}};
+async function playback(record){
+ verify(); playing=true;buttons();const changed=[...document.querySelectorAll('input,textarea,select,button')].filter(el=>!el.disabled);changed.forEach(el=>el.disabled=true);
+ let stream,rec,done,chunks=[];
+ try{
+ if(record){stream=canvas.captureStream(30);let mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime)throw Error('이 브라우저는 WebM 녹화를 지원하지 않습니다.');rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4500000});done=new Promise((resolve,reject)=>{rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};rec.onstop=resolve;rec.onerror=()=>reject(Error('녹화 오류'));});rec.start(500);}
+ const start=performance.now(),duration=total();await new Promise(resolve=>{function frame(now){const elapsed=(now-start)/1000;if(elapsed>=duration){draw(scenes.length-1,1);resolve();return;}let t=elapsed,i=0;while(i<scenes.length-1&&t>=scenes[i].seconds){t-=scenes[i].seconds;i++;}draw(i,t/scenes[i].seconds);status((record?'영상 저장 중':'미리보기')+' · '+Math.floor(elapsed)+' / '+duration+'초');requestAnimationFrame(frame);}requestAnimationFrame(frame);});
+ if(rec){rec.stop();await done;download('wolhwa-'+format()+'.webm',new Blob(chunks,{type:'video/webm'}),'video/webm');}
+ status(record?'영상 저장 완료 · 무음 WebM':'미리보기 완료');
+ }catch(e){status(e.message);if(rec&&rec.state!=='inactive')rec.stop();}
+ finally{stream?.getTracks().forEach(t=>t.stop());changed.forEach(el=>el.disabled=false);playing=false;buttons();}
+}
+$('play').onclick=()=>playback(false).catch(e=>status(e.message));
+$('webm').onclick=()=>playback(true).catch(e=>status(e.message));
+setSize();draw();
+</script></body></html>
