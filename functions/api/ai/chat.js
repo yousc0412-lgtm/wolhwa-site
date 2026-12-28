@@ -13,7 +13,7 @@ const PROVIDERS = {
   },
   google: {
     env: 'GOOGLE_API_KEY',
-    defaultModel: 'gemini-2.5-flash',
+    defaultModel: 'gemini-3.5-flash-lite',
     endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/'
   }
 };
@@ -46,6 +46,7 @@ export async function onRequestGet({ request, env }) {
 
 export async function onRequestPost({ request, env }) {
   if (!await isAuthed(request, env.SESSION_SECRET || '')) return json({ error: '관리자 로그인이 필요합니다.' }, 401, corsHeaders);
+  if (env.ALLOW_PAID_AI !== 'true') return json({ error: '일반 AI 채팅은 유료 사용 가능성이 있어 기본 비활성화되었습니다. 무료 AI 콘텐츠 스튜디오를 사용하세요.' }, 403, corsHeaders);
   if (!env.DB) return json({ error: 'D1 데이터베이스 바인딩이 필요합니다.' }, 503, corsHeaders);
 
   const body = await bodyJson(request);
