@@ -20,7 +20,7 @@
 7. 무료 한도 및 사용량은 각 공급자 계정에서 확인한다: [Gemini 가격](https://ai.google.dev/gemini-api/docs/pricing), [Groq 요청 한도](https://console.groq.com/docs/rate-limits). Google 무료 tier 입력은 제품 개선에 쓰일 수 있으므로 공개 정보만 사용한다.
 
 ## 테스트
-`node --experimental-default-type=module --test tests/free-content.test.mjs` (Node 22+).
+`node --test tests/free-content.test.mjs` (Node 22+, Node 24에서 9개 테스트 통과).
 외부 API를 모의 응답으로 대체하여 인증/설정 차단, 공급자 간 결과 전달, 무료 한도 대체, 검토 실패, 두 공급자 모두 실패 시 중단을 확인한다. 실제 요금제, 인증 및 배포 검증은 Preview에서만 진행한다.
 
 ---
