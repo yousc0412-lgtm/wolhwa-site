@@ -33,6 +33,21 @@ h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;line-height:1.15;margin
 </section>
 <div class="layout">
 <div>
+<section class="panel" style="margin-bottom:14px" aria-labelledby="freeTitle">
+<div class="panelhead"><div><div class="eyebrow">FREE CONTENT STUDIO</div><h2 id="freeTitle">무료 AI 콘텐츠 스튜디오</h2></div><span class="badge">Gemini → Groq</span></div>
+<p class="sub" style="margin-bottom:12px">한 번 요청하면 기획/제작 AI가 초안을 만들고 검토 AI가 개선합니다. 무료 계정만 연결하며, 한도 소진 시 유료 공급자를 사용하지 않습니다.</p>
+<div id="freeStatus" class="providerstatus" role="status">무료 공급자 설정 확인 중…</div>
+<form id="freeForm" style="display:grid;gap:10px;margin-top:14px">
+<label>콘텐츠 형식<select id="freeFormat" style="display:block;width:100%;background:#0b1012;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)"><option value="cross">인스타 + 유튜브 + 네이버 블로그</option><option value="plan">일주일 콘텐츠 캘린더</option><option value="reel">릴스 / 쇼츠 대본</option><option value="carousel">카드뉴스 5장</option><option value="blog">네이버 블로그 글</option></select></label>
+<label>주제<input id="freeTopic" required maxlength="500" placeholder="예: 월화 QR코드 만들기 도구 소개" style="display:block;width:100%;background:#0b1012;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)"></label>
+<label>확인된 공개 자료 (선택)<textarea id="freeFacts" maxlength="5000" rows="4" placeholder="제품 특징, 기존 게시물 성과, 링크에서 직접 확인한 사실 등. API 키·개인정보는 넣지 마세요." style="display:block;width:100%;resize:vertical;background:#0b1012;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)"></textarea></label>
+<div class="command"><button id="freeSubmit" class="btn" type="submit" disabled>무료 AI 협업 실행 ↗</button><button class="btn secondary" type="button" id="freeRefresh">연결 상태 확인</button></div>
+</form>
+<p class="eyebrow" id="freeHelp" role="status">관리자 로그인과 Preview 무료 계정 설정이 필요합니다. 실제 영상·음성 제작 및 발행은 연결되지 않았습니다.</p>
+<pre id="freeResult" class="chatresult" hidden style="font:inherit;overflow-wrap:anywhere"></pre>
+<button type="button" id="freeDownload" class="btn secondary" hidden>결과 다운로드 (.txt)</button>
+<details class="notice"><summary>무료 도구 연결 방법</summary><p>공급자에서 무료 계정을 확인한 뒤 Cloudflare Pages의 Preview Secrets에만 키를 저장하세요.</p><p><a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">Gemini API 키</a> · <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq API 키</a></p><p>설정이 완료되면 관리자만 사용할 수 있습니다. 무료 Gemini 입력은 서비스 개선에 사용될 수 있으므로 공개 자료만 사용하세요.</p></details>
+</section>
 <section class="panel"><div class="panelhead"><div><div class="eyebrow">AGENT FLEET</div><h2>에이전트 구성</h2></div><span class="badge">5 AGENTS</span></div>
 <div class="agents">
 <article class="agent"><div class="icon">✦</div><div><h3>마스터 오케스트레이터</h3><p>요청 해석 · 계획 수립 · 업무 배분</p><span class="state ready">대기 · 총괄</span></div></article>
@@ -51,9 +66,9 @@ h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;line-height:1.15;margin
 <rect class="node" x="488" y="111" width="145" height="46" rx="9"/><text x="560" y="130" text-anchor="middle">개발</text><text class="hint" x="560" y="144" text-anchor="middle">코드 · 테스트</text>
 <rect class="node2" x="240" y="215" width="170" height="38" rx="9"/><text x="325" y="231" text-anchor="middle">검증 · 결과 보고</text><text class="hint" x="325" y="244" text-anchor="middle">사용자 승인 후 실행</text>
 </svg></section>
-<section class="panel"><div class="panelhead"><div><div class="eyebrow">COMMAND CONSOLE</div><h2>작업 지시</h2></div><span class="badge">DEMO MODE</span></div>
+<section class="panel"><div class="panelhead"><div><div class="eyebrow">COMMAND CONSOLE</div><h2>일반 AI 채팅 (유료 가능)</h2></div><span class="badge">기본 비활성화</span></div>
 <div class="providerbar"><label>AI 공급자<select id="providerSelect"><option value="auto">자동 선택 · 장애 시 다음 공급자로 전환</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic Claude</option><option value="google">Google Gemini</option></select></label><label>모델 ID (선택)<input id="modelInput" placeholder="공란이면 기본 모델 사용"></label></div>
-<form class="command" id="commandForm"><input id="commandInput" maxlength="12000" placeholder="예: 이번 주 인기 상품을 조사하고 블로그 초안을 만들어줘" aria-label="AI 작업 지시"><button class="btn" type="submit">AI에게 실행 ↗</button></form><p id="commandHelp" class="eyebrow" style="margin:10px 0 0">관리자 로그인 후 사용 가능 · API 키는 Cloudflare Secrets에 저장합니다.</p>
+<form class="command" id="commandForm"><input id="commandInput" maxlength="12000" placeholder="예: 이번 주 인기 상품을 조사하고 블로그 초안을 만들어줘" aria-label="AI 작업 지시"><button class="btn" type="submit">AI에게 실행 ↗</button></form><p id="commandHelp" class="eyebrow" style="margin:10px 0 0">무료 스튜디오와 별개입니다. 별도 유료 사용 설정이 없으면 실행되지 않습니다.</p>
 <div id="providerStatus" class="providerstatus">공급자 연결 상태 확인 중…</div><div id="chatResult" class="chatresult" hidden></div></section>
 <section class="panel" style="margin-top:14px"><div class="panelhead"><div><div class="eyebrow">TOKEN METER</div><h2>공급자별 누적 토큰 사용량</h2></div><button type="button" class="btn secondary" id="refreshProviders">새로고침</button></div><div id="usageSummary" class="usagegrid"><p class="eyebrow">관리자 로그인 후 사용량을 불러옵니다.</p></div></section>
 </div>
@@ -63,7 +78,7 @@ h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;line-height:1.15;margin
 <div class="notice"><strong>실행 안전장치</strong><br>외부 게시·구매·삭제·배포처럼 되돌리기 어려운 작업은 자동 실행하지 않고 사용자 승인 단계를 두는 구조로 개발합니다.</div>
 </aside>
 </div>
-</main><footer class="footer"><span>MASTER AI CENTER · WOLHWA</span><span>Phase 01: UI prototype · API / worker / persistence not connected</span></footer>
+</main><footer class="footer"><span>MASTER AI CENTER · WOLHWA</span><span>Preview: 무료 콘텐츠 협업 · 계정 연결 후 실사용 검증 필요</span></footer>
 </div>
 <script>
 (()=>{const $=s=>document.querySelector(s),form=$('#commandForm'),input=$('#commandInput'),log=$('#activityLog'),result=$('#chatResult'),help=$('#commandHelp');
@@ -74,6 +89,40 @@ function addLog(message,detail){const row=document.createElement('div');row.clas
 async function refresh(){try{const res=await fetch('/api/ai/chat',{credentials:'same-origin'});if(!res.ok){$('#providerStatus').textContent=res.status===401?'관리자 로그인 후 공급자 상태를 확인할 수 있습니다.':'연결 상태 조회 실패';return;}const data=await res.json();$('#providerStatus').replaceChildren(...data.providers.map(p=>{const el=document.createElement('span');el.className='providerpill '+(p.configured?'on':'off');el.textContent=names[p.id]+(p.configured?' · 연결됨':' · 키 미설정');return el;}));const usage=data.usage||[];const map=Object.fromEntries(usage.map(x=>[x.provider,x]));$('#usageSummary').replaceChildren(...['openai','anthropic','google'].map(id=>{const x=map[id]||{};const box=document.createElement('div');box.className='usageitem';const label=document.createElement('label');label.textContent=names[id];const total=document.createElement('strong');total.textContent=fmt(x.totalTokens)+' tokens';const small=document.createElement('small');small.textContent='입력 '+fmt(x.inputTokens)+' · 출력 '+fmt(x.outputTokens)+' · 요청 '+fmt(x.requests);box.append(label,total,small);return box;}));}catch(e){$('#providerStatus').textContent='서버 연결을 확인할 수 없습니다.';}}
 form.addEventListener('submit',async e=>{e.preventDefault();const prompt=input.value.trim();if(!prompt)return;const provider=$('#providerSelect').value,model=$('#modelInput').value.trim();const button=form.querySelector('button');button.disabled=true;button.textContent='실행 중…';help.textContent='선택한 AI 공급자에 요청을 전달하고 있습니다.';result.hidden=false;result.textContent='AI 응답을 기다리는 중…';try{const messages=[...history,{role:'user',content:prompt}];const models={};if(model&&provider!=='auto')models[provider]=model;const res=await fetch('/api/ai/chat',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider,messages,models})});const data=await res.json();if(!res.ok)throw new Error(data.error+(data.failures?'\n'+data.failures.map(x=>x.provider+': '+x.message).join('\n'):''));history.push({role:'user',content:prompt},{role:'assistant',content:data.text});result.textContent=data.text+'\n\n— '+names[data.provider]+' / '+data.model+'\n입력 토큰: '+fmt(data.usage.inputTokens)+' · 출력 토큰: '+fmt(data.usage.outputTokens)+' · 합계: '+fmt(data.usage.totalTokens)+(data.fallbackUsed?' · 자동 대체 공급자 사용':'');help.textContent='응답 완료 · 대화 문맥은 현재 브라우저 세션에서 유지됩니다.';addLog('AI 응답 완료',names[data.provider]+' · '+fmt(data.usage.totalTokens)+' tokens');$('#doneCount').textContent=fmt((Number($('#doneCount').textContent)||0)+1).padStart(2,'0');await refresh();input.value='';}catch(err){result.textContent='요청 실패: '+err.message;help.textContent='오류 내용을 확인해 주세요. API 키, 모델 ID, 관리자 로그인 상태를 점검하세요.';addLog('AI 요청 실패',err.message.slice(0,150));}finally{button.disabled=false;button.textContent='AI에게 실행 ↗';}});
 $('#refreshProviders').addEventListener('click',refresh);$('#clearTasks').addEventListener('click',()=>{history=[];result.hidden=true;$('#taskList').replaceChildren();help.textContent='현재 대화 문맥과 작업 보드를 초기화했습니다.';});refresh();
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const form=$('freeForm'),submit=$('freeSubmit'),status=$('freeStatus'),help=$('freeHelp'),result=$('freeResult'),download=$('freeDownload');
+let enabled=false,busy=false,latest='';
+const labels={gemini:'Gemini',groq:'Groq'};
+function sync(){submit.disabled=busy||!enabled;}
+async function refresh(){
+  try{
+    const r=await fetch('/api/ai/free-content',{credentials:'same-origin',cache:'no-store'});
+    const d=await r.json();
+    if(!r.ok) throw Error(d.error||'연결 상태 조회 실패');
+    status.textContent=d.providers.map(p=>labels[p.id]+' · '+(p.configured?'키 등록됨 (실호출 미검증)':'키 미설정')).join(' / ');
+    enabled=Boolean(d.enabled&&d.providers.some(p=>p.configured));
+    help.textContent=enabled?'무료 계정 설정 확인 완료. 공개 자료만 입력하세요.':'Preview 무료 계정 설정이 필요합니다.';
+  }catch(e){enabled=false;status.textContent=e.message;}
+  finally{sync();}
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();if(!enabled||busy)return;busy=true;sync();download.hidden=true;latest='';result.hidden=false;result.textContent='초안 작성 및 검토 중…';
+  try{
+    const r=await fetch('/api/ai/free-content',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({format:$('freeFormat').value,topic:$('freeTopic').value,facts:$('freeFacts').value})});
+    const d=await r.json();if(!r.ok) throw Error(d.error||'요청 실패');
+    const steps=d.steps.map(s=>labels[s.provider]+' '+(s.stage==='draft'?'초안':'검토')+' · '+(s.status==='complete'?'완료':'실패')).join(' → ');
+    latest=steps+'\n'+d.notice+'\n\n[최종 초안]\n'+d.final+(d.reviewed?'\n\n[원본 초안]\n'+d.draft:'')+(d.failures.length?'\n\n[제한]\n'+d.failures.map(f=>labels[f.provider]+': '+f.reason).join('\n'):'');
+    result.textContent=latest;download.hidden=false;help.textContent=d.notice;
+  }catch(e){result.textContent=e.message;help.textContent='무료 한도를 확인하세요. 유료 방식으로 자동 전환하지 않습니다.';}
+  finally{busy=false;sync();}
+});
+$('freeRefresh').addEventListener('click',()=>{if(!busy)refresh();});
+download.addEventListener('click',()=>{if(!latest)return;const a=document.createElement('a');const url=URL.createObjectURL(new Blob([latest],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='wolhwa-content-draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+refresh();
 })();
 </script>
 </body></html>
